@@ -1,5 +1,6 @@
 from datetime import date
 from pathlib import Path
+
 import requests
 
 HEADERS = {
@@ -7,6 +8,7 @@ HEADERS = {
     "Accept": "application/json",
 }
 
+# find the file
 response = requests.get(
     "https://api.scryfall.com/bulk-data",
     headers=HEADERS,
@@ -27,6 +29,7 @@ if default_cards is None:
 print(default_cards["jsonl_download_uri"])
 print(default_cards["compressed_size"])
 
+# download the file
 folder = Path("data/raw")
 folder.mkdir(parents=True, exist_ok=True)
 file_path = folder / f"default_cards_{date.today()}.jsonl.gz"
