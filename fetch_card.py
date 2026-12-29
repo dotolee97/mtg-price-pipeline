@@ -7,7 +7,7 @@ HEADERS = {
 
 response = requests.get(
     "https://api.scryfall.com/cards/named",
-    params={"exact": "Black Lotus"},
+    params={"exact": "Lightning Bolt"},
     headers=HEADERS,
     timeout=30,
 )
