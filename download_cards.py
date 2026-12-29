@@ -1,3 +1,5 @@
+from datetime import date
+from pathlib import Path
 import requests
 
 HEADERS = {
@@ -24,3 +26,16 @@ if default_cards is None:
 
 print(default_cards["jsonl_download_uri"])
 print(default_cards["compressed_size"])
+
+folder = Path("data/raw")
+folder.mkdir(parents=True, exist_ok=True)
+file_path = folder / f"default_cards_{date.today()}.jsonl.gz"
+
+with requests.get(default_cards["jsonl_download_uri"], headers=HEADERS, timeout=30, stream=True) as download:
+    download.raise_for_status()
+    with open(file_path, "wb") as file:
+        for chunk in download.iter_content(chunk_size=1024 * 1024):
+            file.write(chunk)
+
+print(f"Saved to {file_path}")
+print(file_path.stat().st_size)
